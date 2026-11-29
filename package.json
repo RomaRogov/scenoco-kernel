@@ -1,56 +1,22 @@
 {
-  "name": "@scenoco/kernel",
-  "version": "1.7.0",
-  "description": "SceNoCo kernel: Unity's behaviour model with no renderer — Behaviour, coroutines, events, Time, Input, tweens and TSX scenes — shared by SceNoCo's renderer packages.",
-  "keywords": [
-    "scenoco",
-    "game-engine",
-    "gamedev",
-    "unity",
-    "monobehaviour",
-    "components",
-    "coroutines",
-    "tween",
-    "tsx",
-    "scene-graph"
-  ],
-  "homepage": "https://github.com/RomaRogov/scenoco-kernel#readme",
-  "bugs": "https://github.com/RomaRogov/scenoco-kernel/issues",
+  "name": "scenoco-workspace",
+  "private": true,
   "type": "module",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/RomaRogov/scenoco-kernel.git"
-  },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./internal": {
-      "types": "./dist/internal.d.ts",
-      "import": "./dist/internal.js"
-    }
-  },
-  "files": [
-    "dist"
+  "description": "SceNoCo's renderer-neutral packages: the kernel, the tools and the editor.",
+  "workspaces": [
+    "packages/kernel",
+    "packages/tools",
+    "packages/editor"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
-  "sideEffects": true,
   "scripts": {
-    "prebuild": "rm -rf dist",
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run",
-    "prepack": "npm run build"
+    "build": "npm run build -w @scenoco/kernel && npm run build -w @scenoco/editor && npm run build -w @scenoco/tools",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^25.9.9",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "vite": "^8.0.16"
   }
 }

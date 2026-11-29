@@ -1,0 +1,49 @@
+{
+  "name": "@scenoco/editor",
+  "version": "1.8.0",
+  "description": "The SceNoCo editor, for every renderer: opened from a button on the running game in development \u2014 pause, step, reset, the scene's nodes, and the selected one as its TSX, written back to the .tsx files byte for byte.",
+  "keywords": [
+    "scenoco",
+    "game-engine",
+    "game-framework",
+    "gamedev",
+    "web-game",
+    "typescript",
+    "unity",
+    "editor",
+    "level-editor",
+    "inspector",
+    "gizmo",
+    "tsx"
+  ],
+  "homepage": "https://github.com/RomaRogov/scenoco-kernel/tree/main/packages/editor#readme",
+  "bugs": "https://github.com/RomaRogov/scenoco-kernel/issues",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RomaRogov/scenoco-kernel.git",
+    "directory": "packages/editor"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.1.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@scenoco/kernel": "1.8.0"
+  }
+}

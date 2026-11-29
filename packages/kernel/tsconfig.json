@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // The tests import the package by its name, as a renderer's package does.
+    "paths": {
+      "@scenoco/kernel": ["./src/index.ts"],
+      "@scenoco/kernel/internal": ["./src/internal.ts"]
+    }
+  },
+  "include": ["src", "tests", "vitest.config.ts"]
+}

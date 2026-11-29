@@ -35,4 +35,4 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       # What npm hands out: the tarball's file list, so a missing `dist` entry shows here.
-      - run: npm pack --dry-run
+      - run: npm pack --dry-run --workspaces

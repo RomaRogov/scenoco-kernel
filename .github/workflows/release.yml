@@ -1,12 +1,14 @@
 name: Release
 
-# Publishes @scenoco/kernel at the version in `package.json`. Tag and push to fire it:
-#   git tag v1.6.0 && git push origin v1.6.0
+# Publishes every package here — @scenoco/kernel, @scenoco/tools, @scenoco/editor — at the version in
+# its `package.json`; they share one. Tag and push to fire it:
+#   git tag v1.8.0 && git push origin v1.8.0
 #
-# No token: npm trusts this workflow (trusted publishing, OIDC). The package names
-# RomaRogov/scenoco-kernel and this file, release.yml, as its publisher on npmjs.com, and npm adds a
-# provenance attestation to every version published from here. Publish this before the renderer
-# packages that depend on the same version.
+# No token: npm trusts this workflow (trusted publishing, OIDC). Each package names
+# RomaRogov/scenoco-kernel and this file, release.yml, as its publisher on npmjs.com — a package new
+# here (tools, editor) needs that set on npmjs.com before its first publish — and npm adds a provenance
+# attestation to every version published from here. Publish these before the renderer packages that
+# depend on the same version.
 on:
   push:
     tags: ['v*']
@@ -35,18 +37,24 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-      # The tag names the version: a tag that disagrees with package.json publishes nothing.
-      - name: Tag matches the version
+      # The tag names the version: a tag that disagrees with any package's publishes nothing.
+      - name: Tag matches every version
         if: startsWith(github.ref, 'refs/tags/v')
-        run: test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./package.json').version")"
+        run: |
+          for p in packages/*/package.json; do
+            test "${GITHUB_REF_NAME#v}" = "$(node -p "require('./$p').version")" || { echo "$p is not ${GITHUB_REF_NAME#v}"; exit 1; }
+          done
 
+      # The kernel first: tools and the editor name it.
       - name: Publish
         run: |
           set -euo pipefail
-          name=$(node -p "require('./package.json').name")
-          version=$(node -p "require('./package.json').version")
-          if npm view "$name@$version" version >/dev/null 2>&1; then
-            echo "· $name@$version already published — skipping"
-          else
-            npm publish --access public
-          fi
+          for dir in packages/kernel packages/editor packages/tools; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "· $name@$version already published — skipping"
+            else
+              npm publish --access public -w "$dir"
+            fi
+          done

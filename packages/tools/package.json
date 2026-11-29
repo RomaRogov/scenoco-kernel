@@ -1,0 +1,69 @@
+{
+  "name": "@scenoco/tools",
+  "version": "1.8.0",
+  "description": "SceNoCo's renderer-neutral tools: the scene check (a .tsx scene only declares), the Vite plugin each renderer's preset wraps, and the read/edit layer the editor uses on scene files.",
+  "keywords": [
+    "scenoco",
+    "game-engine",
+    "game-framework",
+    "gamedev",
+    "web-game",
+    "typescript",
+    "unity",
+    "tsx",
+    "vite-plugin",
+    "cli",
+    "lint"
+  ],
+  "homepage": "https://github.com/RomaRogov/scenoco-kernel/tree/main/packages/tools#readme",
+  "bugs": "https://github.com/RomaRogov/scenoco-kernel/issues",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RomaRogov/scenoco-kernel.git",
+    "directory": "packages/tools"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "import": "./dist/vite.js"
+    },
+    "./cli": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "launch-editor": "^2.14.2",
+    "rolldown": "^1.0.3",
+    "@scenoco/editor": "1.8.0"
+  },
+  "peerDependencies": {
+    "typescript": ">=7",
+    "vite": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  }
+}
